@@ -1,0 +1,60 @@
+# AsuraClass - chat messages (MiniMessage). <prefix> is added automatically in front.
+prefix: "<dark_gray>[<gradient:#E8C872:#C9A24B>AsuraClass</gradient><dark_gray>] <gray>"
+
+general:
+  no-permission: "<red>You do not have permission."
+  players-only: "<red>Only players can do that."
+  unknown-player: "<red>Unknown or never-seen player: <white><name>"
+  unknown-class: "<red>Unknown class: <white><name>"
+  data-not-loaded: "<red>Your class data is not loaded yet. Please rejoin."
+  load-failed: "<red>Your class data could not be loaded. Please try again in a moment or contact staff."
+  reloaded: "<green>Configuration reloaded."
+  reload-failed: "<red>Reload failed, old settings kept: <white><error>"
+  coming-later: "<gray>This section arrives in a later update."
+  no-class: "<yellow>You have not chosen a class yet. Opening class selection..."
+
+class:
+  selected: "<green>You are now a <class_color><class></class_color><green>!"
+  switched: "<green>Switched to <class_color><class></class_color><green>. Your progress in other classes is kept."
+  already: "<yellow>You already are a <class>."
+  switch-disabled: "<red>Class switching is disabled on this server."
+  switch-cooldown: "<red>You can switch class again in <white><seconds>s</white>."
+  switch-combat: "<red>You cannot switch class while in combat."
+  switch-world: "<red>You cannot switch class in this world."
+  switch-blocked: "<red>You cannot switch class right now."
+  no-class-permission: "<red>You have not unlocked that class."
+
+exp:
+  gain: "<gray>+<white><amount></white> <class_color><class></class_color> EXP"
+  gain-reduced: "<gray>+<white><amount></white> EXP <dark_gray>(<reason>)"
+  level-up: "<gold>Level up! <class_color><class></class_color> <gold>is now level <white><level>"
+  reason-farm: "repeated kills"
+  reason-cluster: "crowded kills"
+  reason-spawner: "spawner mob"
+  reason-afk: "AFK"
+
+evolution:
+  chosen-first: "<gold>You evolved into <white><evolution></white><gold>! This choice is permanent."
+  chosen-final: "<gold>You ascended to <white><evolution></white><gold>! This choice is permanent."
+  not-ready: "<red>You are not ready to evolve yet."
+  already-chosen: "<red>You have already made this choice. It cannot be changed."
+  invalid: "<red>That evolution is not available to you."
+  milestone-30: "<gradient:#E8C872:#C9A24B>First Awakening</gradient> <gray>- new power stirs within you."
+  milestone-50: "<gradient:#E8C872:#C9A24B>Evolution Awakening</gradient> <gray>- open <white>/class</white> to choose your evolution."
+  milestone-100: "<gradient:#E8C872:#C9A24B>Final Awakening</gradient> <gray>- choose your final evolution in <white>/class</white>."
+
+gui:
+  mode-set: "<green>Menu style set to <white><mode></white>."
+  mode-invalid: "<red>Use /class gui <auto|pack|plain>."
+  pack-sent: "<gray>Sending the menu artwork..."
+  pack-unavailable: "<red>No resource pack is configured on this server."
+
+admin:
+  set-level: "<green>Set <white><player></white>'s <white><class></white> level to <white><level>."
+  set-class: "<green>Set <white><player></white>'s class to <white><class></white>."
+  give-exp: "<green>Gave <white><amount></white> EXP to <white><player></white> (<white><class></white>)."
+  unlock-title: "<green>Unlocked title <white><title></white> for <white><player></white>."
+  reset-confirm: "<yellow>This will erase ALL class progress of <white><player></white>. Run the same command with <white>confirm</white> within 30s to proceed."
+  reset-done: "<green>Class progress of <white><player></white> was reset."
+  bad-number: "<red>Invalid number: <white><value>"
+  usage: "<red>Usage: <white><usage>"

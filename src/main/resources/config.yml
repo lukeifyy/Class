@@ -1,0 +1,95 @@
+# AsuraClass - main configuration
+# Edit and run /classadmin reload (a bad file is rejected and the old settings stay active).
+
+storage:
+  file: "playerdata.db"          # SQLite file inside plugins/AsuraClass/
+  autosave-minutes: 5
+  kick-on-load-failure: true      # never let a player play on blank data if their save could not be read
+
+leveling:
+  max-level: 100
+  # EXP needed to go from level L to L+1:  round(base-exp * L ^ exponent)
+  base-exp: 20
+  exponent: 1.4
+  first-evolution-level: 50
+  final-evolution-level: 100
+  milestone-levels: [30, 50, 100]
+
+# Class EXP is completely separate from vanilla XP.
+exp:
+  disabled-worlds: []
+  show-gain-actionbar: true
+  hostile-default: 12             # any hostile mob not listed below
+  mobs:                           # per entity type overrides (vanilla EntityType names)
+    ZOMBIE: 10
+    SKELETON: 10
+    SPIDER: 8
+    CREEPER: 14
+    ENDERMAN: 20
+    WITCH: 25
+    BLAZE: 22
+    WITHER_SKELETON: 30
+    PIGLIN_BRUTE: 40
+  elite: 60
+  boss: 600
+  dungeon-boss: 900
+  world-boss: 1500
+  # How the plugin recognises special mobs (your dungeon/boss plugin only needs to add scoreboard tags):
+  elite-tags: ["elite"]
+  elite-min-max-health: 60.0      # also elite if max health >= this (0 disables)
+  boss-tags: ["boss"]
+  dungeon-boss-tags: ["dungeon_boss"]
+  world-boss-tags: ["world_boss"]
+  boss-entity-types: [ENDER_DRAGON, WITHER, ELDER_GUARDIAN, WARDEN]
+
+  anti-farm:
+    # 1) Diminishing returns: the more of one mob type you kill inside the window, the less each is worth.
+    diminishing:
+      enabled: true
+      window-seconds: 300
+      free-kills: 25               # first N kills per type per window pay in full
+      decay-per-kill: 0.04         # then -4% per extra kill ...
+      min-multiplier: 0.10         # ... down to 10%
+      elite-free-kills: 10
+      exempt-bosses: true
+    # 2) AFK: no EXP from ordinary mobs if you have not moved recently.
+    afk:
+      enabled: true
+      seconds: 120
+      min-move-distance: 2.0
+      applies-to-elites: false
+    # 3) Kill farms: many kills packed into a small area.
+    cluster:
+      enabled: true
+      window-seconds: 60
+      radius: 8.0
+      max-kills: 15
+      multiplier: 0.25
+    # 4) Mobs that came from spawners / eggs. Multiplier per spawn reason (default 1.0).
+    spawn-reasons:
+      SPAWNER: 0.25
+      SPAWNER_EGG: 0.0
+      DISPENSE_EGG: 0.0
+      TRAP: 0.0
+
+classes:
+  require-permission: false       # if true: asuraclass.class.<classid> is required to pick a class
+
+switching:
+  enabled: true
+  cooldown-seconds: 300
+  block-in-combat: true
+  combat-seconds: 15
+  blocked-worlds: []
+  # Dungeon plugins can block switching through the Java API: AsuraClassPlugin#classManager().addSwitchBlocker(...)
+  # Players keep every class's level, evolutions and titles when switching.
+
+worlds:
+  disabled-worlds: []             # class abilities (added in a later phase) are disabled here
+
+effects:
+  level-up-sound: "entity.player.levelup"
+  level-up-particle: "end_rod"
+  milestone-sound: "ui.toast.challenge_complete"
+  milestone-particle: "totem_of_undying"
+  particles-enabled: true
