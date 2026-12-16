@@ -1,0 +1,655 @@
+# AsuraClass - class tree (10 starting classes / 20 first evolutions / 40 final evolutions)
+# Names, roles, colours and descriptions are editable. IDs (the keys) must not change once players have data.
+# Colours are hex. Skill mechanics themselves live in skills.yml (added in a later phase).
+
+classes:
+  swordsman:
+    name: Swordsman
+    role: Melee DPS - sword combos and parries
+    color: '#A9C4E8'
+    accent-color: '#3F6FD0'
+    description: A disciplined duelist who chains sword strikes into an ever-escalating flow of steel.
+    mechanic:
+      name: Combo Meter
+      description: Consecutive attacks build sword energy. A full meter empowers your next skill.
+    passives:
+    - name: Blade Mastery
+      unlock-level: 1
+      description: Increased sword damage.
+    - name: Combat Rhythm
+      unlock-level: 20
+      description: Consecutive hits increase your attack speed.
+    base-skills:
+    - name: Blade Slash
+      level: 1
+    - name: Dash Strike
+      level: 5
+    - name: Whirlwind
+      level: 10
+    - name: Counter Stance
+      level: 20
+    base-ultimate:
+      name: Heavenly Blade
+      level: 30
+    evolutions:
+      swordmaster:
+        name: Swordmaster
+        description: 'The path of pure technique: flawless parries and phantom cuts.'
+        skills:
+        - name: Phantom Slash
+          level: 60
+        - name: Perfect Parry
+          level: 75
+        ultimate: Swordmaster's Judgment
+        finals:
+          sword_saint:
+            name: Sword Saint
+            ultimate: Divine Severance
+            description: Transcends steel itself and severs anything with a single perfect cut.
+          blade_emperor:
+            name: Blade Emperor
+            ultimate: Thousand Blade Dominion
+            description: Commands a legion of spectral blades across the whole battlefield.
+      spellblade:
+        name: Spellblade
+        description: Fuses raw sorcery into every swing of the sword.
+        skills:
+        - name: Arcane Edge
+          level: 60
+        - name: Elemental Burst
+          level: 75
+        ultimate: Arcane Tempest
+        finals:
+          arcane_knight:
+            name: Arcane Knight
+            ultimate: Arcane Apocalypse
+            description: A knight armoured in arcane power, unleashing ruinous spell-steel.
+          runeblade:
+            name: Runeblade
+            ultimate: Rune Cataclysm
+            description: Carves living runes into the air and detonates them around foes.
+  berserker:
+    name: Berserker
+    role: High-risk melee DPS and brute force
+    color: '#E0283C'
+    accent-color: '#6B0A14'
+    description: A frenzied warrior who grows deadlier the closer death comes.
+    mechanic:
+      name: Rage Meter
+      description: Taking and dealing damage builds rage, fuelling stronger attacks.
+    passives:
+    - name: Bloodlust
+      unlock-level: 1
+      description: Increased damage while at low health.
+    - name: Savage Recovery
+      unlock-level: 20
+      description: Killing enemies restores a small amount of health.
+    base-skills:
+    - name: Cleave
+      level: 1
+    - name: Blood Rush
+      level: 5
+    - name: Groundbreaker
+      level: 10
+    - name: Execution
+      level: 20
+    base-ultimate:
+      name: Uncontrollable Rage
+      level: 30
+    evolutions:
+      ravager:
+        name: Ravager
+        description: 'Raw destruction: crushing impacts and unstoppable charges.'
+        skills:
+        - name: Brutal Impact
+          level: 60
+        - name: Rampaging Charge
+          level: 75
+        ultimate: Cataclysmic Rage
+        finals:
+          warbringer:
+            name: Warbringer
+            ultimate: Worldbreaker
+            description: A living siege engine that shatters the very ground it walks on.
+          destroyer:
+            name: Destroyer
+            ultimate: Annihilation
+            description: Leaves nothing standing in an all-consuming rampage.
+      bloodreaver:
+        name: Bloodreaver
+        description: Turns spilled blood into stolen vitality and savage finishers.
+        skills:
+        - name: Blood Harvest
+          level: 60
+        - name: Crimson Execution
+          level: 75
+        ultimate: Bloodbath
+        finals:
+          bloodlord:
+            name: Bloodlord
+            ultimate: Crimson Immortality
+            description: Refuses to fall while there is blood left to spill.
+          carnage:
+            name: Carnage
+            ultimate: Endless Slaughter
+            description: A chain of slaughter that feeds itself with every kill.
+  paladin:
+    name: Paladin
+    role: Tank and support
+    color: '#F4E9C8'
+    accent-color: '#E5B93C'
+    description: A holy bulwark who shields allies and smites the wicked.
+    mechanic:
+      name: Holy Energy
+      description: Defending allies charges your holy energy and powers your abilities.
+    passives:
+    - name: Holy Fortitude
+      unlock-level: 1
+      description: Increased maximum health.
+    - name: Divine Resistance
+      unlock-level: 20
+      description: Reduced damage taken from undead enemies.
+    base-skills:
+    - name: Holy Strike
+      level: 1
+    - name: Sacred Shield
+      level: 5
+    - name: Consecration
+      level: 10
+    - name: Divine Pull
+      level: 20
+    base-ultimate:
+      name: Divine Protection
+      level: 30
+    evolutions:
+      crusader:
+        name: Crusader
+        description: A radiant vanguard who carries the fight to evil.
+        skills:
+        - name: Radiant Charge
+          level: 60
+        - name: Judgement
+          level: 75
+        ultimate: Heaven's Wrath
+        finals:
+          divine_champion:
+            name: Divine Champion
+            ultimate: Celestial Judgement
+            description: Heaven's chosen champion, calling down verdicts of light.
+          holy_avenger:
+            name: Holy Avenger
+            ultimate: Wrath of Heaven
+            description: Avenges the fallen with a storm of holy fury.
+      templar:
+        name: Templar
+        description: An unyielding guardian sworn to protect.
+        skills:
+        - name: Aegis Wall
+          level: 60
+        - name: Guardian's Oath
+          level: 75
+        ultimate: Eternal Fortress
+        finals:
+          sacred_guardian:
+            name: Sacred Guardian
+            ultimate: Immovable Bastion
+            description: A living fortress that nothing can push aside.
+          immortal_knight:
+            name: Immortal Knight
+            ultimate: Undying Resolve
+            description: Rises again and again through sheer holy will.
+  assassin:
+    name: Assassin
+    role: Stealth, critical hits and burst damage
+    color: '#9B59D6'
+    accent-color: '#3A1659'
+    description: A silent killer who strikes from the dark and vanishes before the body falls.
+    mechanic:
+      name: Shadow Meter
+      description: Stealth and critical hits build shadow energy for lethal burst windows.
+    passives:
+    - name: Lethal Precision
+      unlock-level: 1
+      description: Increased critical hit chance.
+    - name: Lightfoot
+      unlock-level: 20
+      description: Increased movement speed.
+    base-skills:
+    - name: Quick Cut
+      level: 1
+    - name: Shadowstep
+      level: 5
+    - name: Poison Blade
+      level: 10
+    - name: Vanish
+      level: 20
+    base-ultimate:
+      name: Death's Embrace
+      level: 30
+    evolutions:
+      shadow:
+        name: Shadow
+        description: Master of illusion, mobility and misdirection.
+        skills:
+        - name: Phantom Step
+          level: 60
+        - name: Shadow Clone
+          level: 75
+        ultimate: Thousand Shadows
+        finals:
+          phantom:
+            name: Phantom
+            ultimate: Phantom Massacre
+            description: A spectre that cuts down whole groups before they can react.
+          nightblade:
+            name: Nightblade
+            ultimate: Eclipse
+            description: Blots out the light and strikes in the sudden darkness.
+      executioner:
+        name: Executioner
+        description: A relentless hunter who marks targets and finishes them.
+        skills:
+        - name: Sever
+          level: 60
+        - name: Death Mark
+          level: 75
+        ultimate: Final Sentence
+        finals:
+          deathbringer:
+            name: Deathbringer
+            ultimate: Death Sentence
+            description: Passes judgement on a single target - and carries it out.
+          soulkiller:
+            name: Soulkiller
+            ultimate: Soul Rend
+            description: Tears through body and soul alike.
+  archer:
+    name: Archer
+    role: Ranged DPS, precision and traps
+    color: '#3DDC97'
+    accent-color: '#E5B93C'
+    description: A patient marksman who controls the fight from afar.
+    mechanic:
+      name: Precision
+      description: Accurate consecutive shots improve your effectiveness.
+    passives:
+    - name: Quickdraw
+      unlock-level: 1
+      description: Draw your bow faster.
+    - name: Eagle Eye
+      unlock-level: 20
+      description: Improved accuracy and long-range effectiveness.
+    base-skills:
+    - name: Piercing Shot
+      level: 1
+    - name: Multishot
+      level: 5
+    - name: Hunter's Trap
+      level: 10
+    - name: Evasive Roll
+      level: 20
+    base-ultimate:
+      name: Rain of Arrows
+      level: 30
+    evolutions:
+      sniper:
+        name: Sniper
+        description: Lethal single-target precision from impossible distances.
+        skills:
+        - name: Charged Shot
+          level: 60
+        - name: Marked Target
+          level: 75
+        ultimate: Deadly Horizon
+        finals:
+          deadeye:
+            name: Deadeye
+            ultimate: Absolute Precision
+            description: Never misses - every arrow finds its mark.
+          hawkeye:
+            name: Hawkeye
+            ultimate: Celestial Barrage
+            description: Calls a barrage of arrows from beyond the sky.
+      ranger:
+        name: Ranger
+        description: A swift hunter who fights beside the wild.
+        skills:
+        - name: Windstep
+          level: 60
+        - name: Companion Call
+          level: 75
+        ultimate: Wild Hunt
+        finals:
+          beastmaster:
+            name: Beastmaster
+            ultimate: Primal Onslaught
+            description: Unleashes the full pack in a primal assault.
+          windwalker:
+            name: Windwalker
+            ultimate: Tempest Volley
+            description: Rides the storm and fires volleys on the wind.
+  mage:
+    name: Mage
+    role: Magical DPS and elemental attacks
+    color: '#4DA3FF'
+    accent-color: '#9B6BFF'
+    description: A scholar of the arcane who bends magic to devastating effect.
+    mechanic:
+      name: Elemental Resonance
+      description: Your abilities interact with your own magic affinity.
+    passives:
+    - name: Arcane Mastery
+      unlock-level: 1
+      description: Increased spell damage.
+    - name: Spell Efficiency
+      unlock-level: 20
+      description: Spells recover from cooldown faster.
+    base-skills:
+    - name: Arcane Bolt
+      level: 1
+    - name: Blink
+      level: 5
+    - name: Arcane Explosion
+      level: 10
+    - name: Elemental Burst
+      level: 20
+    base-ultimate:
+      name: Cataclysm
+      level: 30
+    evolutions:
+      elementalist:
+        name: Elementalist
+        description: Channels the raw elements into overwhelming force.
+        skills:
+        - name: Elemental Convergence
+          level: 60
+        - name: Elemental Storm
+          level: 75
+        ultimate: Primal Cataclysm
+        finals:
+          archmage:
+            name: Archmage
+            ultimate: Grand Cataclysm
+            description: Peak of elemental sorcery - a cataclysm on demand.
+          elemental_sovereign:
+            name: Elemental Sovereign
+            ultimate: Elemental Apocalypse
+            description: Rules every element and ends battles with all of them at once.
+      arcanist:
+        name: Arcanist
+        description: Studies space itself and bends it to their will.
+        skills:
+        - name: Arcane Lance
+          level: 60
+        - name: Dimensional Rift
+          level: 75
+        ultimate: Void Singularity
+        finals:
+          grand_magister:
+            name: Grand Magister
+            ultimate: Astral Dominion
+            description: Draws on the stars to dominate the battlefield.
+          voidcaster:
+            name: Voidcaster
+            ultimate: Black Hole
+            description: Tears open the void and swallows everything near it.
+  necromancer:
+    name: Necromancer
+    role: Summoning and debuffs
+    color: '#4CAF6A'
+    accent-color: '#8E44AD'
+    description: A commander of the dead who drains the living and raises the fallen.
+    mechanic:
+      name: Soul Collection
+      description: Defeated enemies yield souls that fuel your dark arts.
+    passives:
+    - name: Undead Commander
+      unlock-level: 1
+      description: Your summoned minions are stronger and last longer.
+    - name: Dark Pact
+      unlock-level: 20
+      description: Bargain with the dark for greater power at a price.
+    base-skills:
+    - name: Raise Skeleton
+      level: 1
+    - name: Soul Bolt
+      level: 5
+    - name: Bone Prison
+      level: 10
+    - name: Soul Drain
+      level: 20
+    base-ultimate:
+      name: Army of the Damned
+      level: 30
+    evolutions:
+      lich:
+        name: Lich
+        description: Embraces undeath for unholy, decaying power.
+        skills:
+        - name: Death Nova
+          level: 60
+        - name: Lich's Curse
+          level: 75
+        ultimate: Eternal Damnation
+        finals:
+          lich_king:
+            name: Lich King
+            ultimate: Undead Dominion
+            description: A sovereign of the undead who commands legions without end.
+          deathlord:
+            name: Deathlord
+            ultimate: Death's Reign
+            description: Death itself bows to their rule.
+      soulcaller:
+        name: Soulcaller
+        description: Binds restless spirits to fight in their name.
+        skills:
+        - name: Spirit Guardian
+          level: 60
+        - name: Soul Chain
+          level: 75
+        ultimate: Spirit Apocalypse
+        finals:
+          spirit_monarch:
+            name: Spirit Monarch
+            ultimate: Celestial Spirit Army
+            description: Leads an army of luminous spirits.
+          soul_reaper:
+            name: Soul Reaper
+            ultimate: Soul Catastrophe
+            description: Unleashes every bound soul at once in ruinous catastrophe.
+  vampire:
+    name: Vampire
+    role: Lifesteal, blood magic and burst damage
+    color: '#C1121F'
+    accent-color: '#2A0A0E'
+    description: A predator of the night who turns every wound into strength.
+    mechanic:
+      name: Blood Meter
+      description: Attacks and lifesteal build blood energy for crushing abilities.
+    passives:
+    - name: Bloodthirst
+      unlock-level: 1
+      description: Attacks restore a small amount of health.
+    - name: Crimson Instinct
+      unlock-level: 20
+      description: Increased damage against enemies below 30% health.
+    base-skills:
+    - name: Blood Slash
+      level: 1
+    - name: Crimson Dash
+      level: 5
+    - name: Blood Drain
+      level: 10
+    - name: Bat Swarm
+      level: 20
+    base-ultimate:
+      name: Blood Moon
+      level: 30
+    evolutions:
+      blood_lord:
+        name: Blood Lord
+        description: An aristocrat of blood who rules through crimson magic.
+        skills:
+        - name: Blood Explosion
+          level: 60
+        - name: Crimson Regeneration
+          level: 75
+        ultimate: Crimson Dominion
+        finals:
+          crimson_sovereign:
+            name: Crimson Sovereign
+            ultimate: Scarlet Apocalypse
+            description: Paints the battlefield scarlet with ruinous blood magic.
+          blood_emperor:
+            name: Blood Emperor
+            ultimate: Eternal Bloodfall
+            description: A never-ending rain of blood that heals allies and ruins foes.
+      nightstalker:
+        name: Nightstalker
+        description: A silent hunter who pounces from the dark.
+        skills:
+        - name: Night Pounce
+          level: 60
+        - name: Blood Veil
+          level: 75
+        ultimate: Midnight Massacre
+        finals:
+          crimson_assassin:
+            name: Crimson Assassin
+            ultimate: Silent Bloodshed
+            description: Kills quietly and leaves only blood behind.
+          nosferatu:
+            name: Nosferatu
+            ultimate: Eternal Night
+            description: Draws a never-ending night across the land.
+  reaper:
+    name: Reaper
+    role: Soul damage and execution abilities
+    color: '#C0182F'
+    accent-color: '#121014'
+    description: A harvester of souls who ends the dying with a single sweep of the scythe.
+    mechanic:
+      name: Soul Harvest
+      description: Collect soul fragments from kills to empower your attacks.
+    passives:
+    - name: Soul Collector
+      unlock-level: 1
+      description: Kills grant soul fragments.
+    - name: Death's Presence
+      unlock-level: 20
+      description: Nearby enemies are weakened by your aura of death.
+    base-skills:
+    - name: Scythe Slash
+      level: 1
+    - name: Soul Mark
+      level: 5
+    - name: Spectral Dash
+      level: 10
+    - name: Soul Harvest
+      level: 20
+    base-ultimate:
+      name: Reaper's Judgment
+      level: 30
+    evolutions:
+      soul_harvester:
+        name: Soul Harvester
+        description: Reaps souls in great chains.
+        skills:
+        - name: Soul Rend
+          level: 60
+        - name: Harvest Chain
+          level: 75
+        ultimate: Endless Harvest
+        finals:
+          soul_monarch:
+            name: Soul Monarch
+            ultimate: Soul Dominion
+            description: Rules the harvested souls as a monarch.
+          abyssal_reaper:
+            name: Abyssal Reaper
+            ultimate: Abyssal Execution
+            description: Delivers an execution from the abyss itself.
+      death_knight:
+        name: Death Knight
+        description: A grim armoured warrior of the grave.
+        skills:
+        - name: Gravebreaker
+          level: 60
+        - name: Death March
+          level: 75
+        ultimate: Dread Ascension
+        finals:
+          dread_knight:
+            name: Dread Knight
+            ultimate: Eternal Dread
+            description: Spreads a dread that never fades.
+          doomblade:
+            name: Doomblade
+            ultimate: World Ender
+            description: A single blade that ends the world around it.
+  chronomancer:
+    name: Chronomancer
+    role: Time manipulation and control
+    color: '#35D6E8'
+    accent-color: '#E5B93C'
+    description: A master of moments who slows, rewinds and fractures time.
+    mechanic:
+      name: Temporal Energy
+      description: Your abilities build temporal energy as time bends around you.
+    passives:
+    - name: Temporal Awareness
+      unlock-level: 1
+      description: Sense danger a moment before it strikes.
+    - name: Time Distortion
+      unlock-level: 20
+      description: Your abilities warp time around the target.
+    base-skills:
+    - name: Temporal Bolt
+      level: 1
+    - name: Time Warp
+      level: 5
+    - name: Temporal Slow
+      level: 10
+    - name: Rewind
+      level: 20
+    base-ultimate:
+      name: Time Collapse
+      level: 30
+    evolutions:
+      timekeeper:
+        name: Timekeeper
+        description: Guardian of the flow of time itself.
+        skills:
+        - name: Accelerate
+          level: 60
+        - name: Temporal Reset
+          level: 75
+        ultimate: Eternal Moment
+        finals:
+          eternal_sage:
+            name: Eternal Sage
+            ultimate: Infinite Moment
+            description: Stretches a single moment into forever.
+          time_sovereign:
+            name: Time Sovereign
+            ultimate: Absolute Zero
+            description: Brings time to an absolute standstill.
+      paradox:
+        name: Paradox
+        description: Embraces contradiction and fractured timelines.
+        skills:
+        - name: Time Rift
+          level: 60
+        - name: Paradox Clone
+          level: 75
+        ultimate: Reality Fracture
+        finals:
+          voidwalker:
+            name: Voidwalker
+            ultimate: Dimensional Collapse
+            description: Walks between dimensions and folds them in on foes.
+          temporal_emperor:
+            name: Temporal Emperor
+            ultimate: End of Eternity
+            description: Rules the end of time itself.

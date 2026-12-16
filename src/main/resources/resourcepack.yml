@@ -1,0 +1,34 @@
+# AsuraClass - resource pack delivery (GUI only)
+#
+# The pack is GUI-only: backgrounds, icons, fonts. It never touches weapons, armour, mobs or players.
+# The plugin works fully without the pack (vanilla item icons + coloured text menus are used instead).
+
+resourcepack:
+  # plugin   = AsuraClass sends the pack from the url below when a player joins.
+  # external = you deliver the pack some other way (server.properties, another plugin).
+  #            The plugin then ASSUMES it is loaded (see assume-loaded).
+  # none     = never send; players install the pack manually. The plugin only uses the pack GUI for players
+  #            whose client reports SUCCESSFULLY_LOADED for any pack (or who force it with /class gui pack).
+  delivery: none
+
+  url: ""
+  # 40 hex characters. Printed by tools/build_pack.py when it zips the pack.
+  sha1: ""
+  # Stable UUID identifying this pack so it is replaced (not duplicated) on update. Change it when you ship a new pack.
+  pack-id: "6f1c8a52-3f7e-4b0e-9a55-0b8d1c2e7a10"
+  required: false
+  prompt: "<gold>AsuraMC</gold> <gray>class menu artwork (optional)</gray>"
+  send-delay-ticks: 40
+  # Skip sending to legacy clients (Eaglercraft / very old versions) that cannot render the pack.
+  skip-legacy-clients: true
+  # Used with delivery: external. If true, players are treated as having the pack unless they chose /class gui plain.
+  assume-loaded: false
+
+  # Client protocol numbers below this are treated as legacy and always get plain menus.
+  # 735 = Minecraft 1.16 (first version with custom fonts in JSON text). Requires ViaVersion to be installed to detect;
+  # otherwise use /class gui plain (players) or the asuraclass.gui.plain permission.
+  legacy-protocol-cutoff: 735
+
+  messages:
+    declined: "<gray>You are using the standard menu. Run <white>/class pack</white> to load the AsuraMC artwork.</gray>"
+    failed: "<gray>The menu artwork failed to load - using the standard menu instead.</gray>"
