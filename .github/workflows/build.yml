@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build plugin
+        run: mvn --batch-mode clean package
+
+      - name: Upload plugin jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: AsuraClass
+          path: target/AsuraClass-*.jar
+
+      - name: Build resource pack zip
+        run: python3 tools/build_pack.py
+
+      - name: Upload resource pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: AsuraMC-Class-ResourcePack
+          path: AsuraMC-Class-ResourcePack.zip
